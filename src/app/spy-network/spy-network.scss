@@ -1,0 +1,139 @@
+.page {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  font-size: 28px;
+  color: var(--mordor-accent-light);
+
+  igx-icon {
+    color: var(--mordor-gold);
+  }
+}
+
+.filter-bar {
+  margin-bottom: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ring-filter-active {
+    background: rgba(255, 214, 0, 0.15);
+    border: 1px solid var(--mordor-ring);
+    color: var(--mordor-ring);
+  }
+}
+
+.spy-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.grid-panel {
+  width: 100%;
+}
+
+.summary-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 13px;
+}
+
+.ring-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--mordor-ring);
+
+  igx-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    color: var(--mordor-ring);
+  }
+}
+
+.detail-panel {
+  width: 100%;
+}
+
+.report-detail {
+  background: var(--mordor-surface);
+  border: 1px solid var(--mordor-border);
+  border-radius: 8px;
+
+  &.ring-detail {
+    border-color: var(--mordor-ring);
+    box-shadow: 0 0 12px rgba(255, 214, 0, 0.15);
+  }
+}
+
+.ring-icon {
+  color: var(--mordor-ring);
+  margin-right: 8px;
+}
+
+.report-meta {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.meta-label {
+  color: var(--mordor-text-muted);
+  font-weight: 500;
+}
+
+.report-summary {
+  margin-bottom: 16px;
+
+  h4 {
+    color: var(--mordor-text-muted);
+    margin-bottom: 8px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  p {
+    line-height: 1.6;
+    color: var(--mordor-text);
+  }
+}
+
+.ring-alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(255, 214, 0, 0.1);
+  border: 1px solid rgba(255, 214, 0, 0.3);
+  border-radius: 6px;
+  color: var(--mordor-ring);
+  font-weight: 500;
+
+  igx-icon {
+    color: var(--mordor-ring);
+  }
+}

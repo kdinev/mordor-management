@@ -1,0 +1,42 @@
+<div class="page">
+  <h1 class="page-title">
+    <igx-icon>shield</igx-icon>
+    Battalion Reports
+  </h1>
+
+  <igx-grid #grid
+    [data]="battalions()"
+    [primaryKey]="'id'"
+    [autoGenerate]="false"
+    [allowFiltering]="true"
+    [filterMode]="'excelStyleFilter'"
+    height="600px"
+    width="100%">
+
+    <igx-column field="name" header="Battalion" [sortable]="true" [filterable]="true" [resizable]="true" width="200px"></igx-column>
+    <igx-column field="commander" header="Commander" [sortable]="true" [filterable]="true" [groupable]="true" [resizable]="true"></igx-column>
+    <igx-column field="region" header="Region" [sortable]="true" [filterable]="true" [groupable]="true" [resizable]="true"></igx-column>
+    <igx-column field="primaryRace" header="Primary Race" [sortable]="true" [filterable]="true" [groupable]="true" [resizable]="true"></igx-column>
+    <igx-column field="strength" header="Strength" dataType="number" [sortable]="true" [filterable]="true" [hasSummary]="true" [resizable]="true">
+      <ng-template igxCell let-cell="cell">
+        <strong>{{ cell.value.toLocaleString() }}</strong>
+      </ng-template>
+    </igx-column>
+    <igx-column field="morale" header="Morale" dataType="number" [sortable]="true" [filterable]="true" [resizable]="true">
+      <ng-template igxCell let-cell="cell">
+        <igx-linear-bar [value]="cell.value" [max]="100" [type]="progressType(cell.value)" [animate]="true" [textVisibility]="true"></igx-linear-bar>
+      </ng-template>
+    </igx-column>
+    <igx-column field="health" header="Health" dataType="number" [sortable]="true" [filterable]="true" [resizable]="true">
+      <ng-template igxCell let-cell="cell">
+        <igx-linear-bar [value]="cell.value" [max]="100" [type]="progressType(cell.value)" [animate]="true" [textVisibility]="true"></igx-linear-bar>
+      </ng-template>
+    </igx-column>
+    <igx-column field="status" header="Status" [sortable]="true" [filterable]="true" [groupable]="true" [resizable]="true">
+      <ng-template igxCell let-cell="cell">
+        <igx-badge [type]="statusType(cell.value)">{{ cell.value }}</igx-badge>
+      </ng-template>
+    </igx-column>
+
+  </igx-grid>
+</div>

@@ -1,0 +1,85 @@
+<div class="page">
+  <h1 class="page-title">
+    <igx-icon>account_tree</igx-icon>
+    Command Hierarchy
+  </h1>
+
+  <div class="org-layout">
+    <div class="tree-panel">
+      <igx-tree [selection]="'None'">
+        @for (node of tree(); track node.id) {
+          <igx-tree-node [expanded]="true">
+            <div class="commander-node" (click)="selectCommander(node)" (keydown.enter)="selectCommander(node)" tabindex="0" role="button" [attr.aria-label]="node.name + ', ' + node.title">
+              <igx-icon [style.color]="rankColor(node.rank)">{{ rankIcon(node.rank) }}</igx-icon>
+              <div class="node-info">
+                <span class="node-name" [style.color]="rankColor(node.rank)">{{ node.name }}</span>
+                <span class="node-title">{{ node.title }}</span>
+              </div>
+            </div>
+            @for (child of node.children; track child.id) {
+              <igx-tree-node [expanded]="true">
+                <div class="commander-node" (click)="selectCommander(child)" (keydown.enter)="selectCommander(child)" tabindex="0" role="button" [attr.aria-label]="child.name + ', ' + child.title">
+                  <igx-icon [style.color]="rankColor(child.rank)">{{ rankIcon(child.rank) }}</igx-icon>
+                  <div class="node-info">
+                    <span class="node-name" [style.color]="rankColor(child.rank)">{{ child.name }}</span>
+                    <span class="node-title">{{ child.title }}</span>
+                  </div>
+                </div>
+                @for (grandchild of child.children; track grandchild.id) {
+                  <igx-tree-node>
+                    <div class="commander-node" (click)="selectCommander(grandchild)" (keydown.enter)="selectCommander(grandchild)" tabindex="0" role="button" [attr.aria-label]="grandchild.name + ', ' + grandchild.title">
+                      <igx-icon [style.color]="rankColor(grandchild.rank)">{{ rankIcon(grandchild.rank) }}</igx-icon>
+                      <div class="node-info">
+                        <span class="node-name" [style.color]="rankColor(grandchild.rank)">{{ grandchild.name }}</span>
+                        <span class="node-title">{{ grandchild.title }}</span>
+                      </div>
+                    </div>
+                  </igx-tree-node>
+                }
+              </igx-tree-node>
+            }
+          </igx-tree-node>
+        }
+      </igx-tree>
+    </div>
+
+    <div class="detail-panel">
+      @if (selectedCommander(); as cmd) {
+        <igx-card class="detail-card">
+          <igx-card-header>
+            <igx-avatar igxCardHeaderThumbnail [icon]="rankIcon(cmd.rank)" shape="circle" size="large"></igx-avatar>
+            <h3 igxCardHeaderTitle>{{ cmd.name }}</h3>
+            <h5 igxCardHeaderSubtitle>{{ cmd.title }}</h5>
+          </igx-card-header>
+          <igx-card-content>
+            <div class="detail-row">
+              <igx-icon>military_tech</igx-icon>
+              <span class="detail-label">Rank:</span>
+              <igx-badge [type]="cmd.rank === 'Dark Lord' ? 'error' : 'info'">{{ cmd.rank }}</igx-badge>
+            </div>
+            <div class="detail-row">
+              <igx-icon>location_on</igx-icon>
+              <span class="detail-label">Region:</span>
+              <span>{{ cmd.region }}</span>
+            </div>
+            <div class="detail-row">
+              <igx-icon>groups</igx-icon>
+              <span class="detail-label">Battalions:</span>
+              <span>{{ cmd.battalions }}</span>
+            </div>
+            <div class="detail-row">
+              <igx-icon>shield</igx-icon>
+              <span class="detail-label">Total Forces:</span>
+              <strong>{{ cmd.totalForces.toLocaleString() }}</strong>
+            </div>
+          </igx-card-content>
+        </igx-card>
+      } @else {
+        <div class="detail-placeholder">
+          <igx-icon>touch_app</igx-icon>
+          <p>Select a commander to view details</p>
+        </div>
+      }
+    </div>
+  </div>
+</div>

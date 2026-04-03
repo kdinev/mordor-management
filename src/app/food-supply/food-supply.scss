@@ -1,0 +1,25 @@
+.page {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  font-size: 28px;
+  color: var(--mordor-accent-light);
+
+  igx-icon {
+    color: var(--mordor-gold);
+  }
+}
+
+.chart-container {
+  background: var(--mordor-surface);
+  border: 1px solid var(--mordor-border);
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 16px;
+}

@@ -1,0 +1,85 @@
+<div class="page">
+  <h1 class="page-title">
+    <igx-icon>hardware</igx-icon>
+    Armory &amp; Smithing Production
+  </h1>
+
+  <igx-tabs>
+    <igx-tab-item>
+      <igx-tab-header>
+        <igx-icon igxTabHeaderIcon>bar_chart</igx-icon>
+        <span igxTabHeaderLabel>Smithing Output</span>
+      </igx-tab-header>
+      <igx-tab-content>
+        <div class="chart-container">
+          <igx-category-chart
+            [dataSource]="productionByLocation()"
+            chartType="Column"
+            xAxisTitle="Location"
+            yAxisTitle="Units per Week"
+            [brushes]="['#ff6f00', '#c62828']"
+            [outlines]="['#ff6f00', '#c62828']"
+            [transitionInDuration]="500"
+            xAxisLabelBrush="#ffffff"
+            yAxisLabelBrush="#ffffff"
+            xAxisTitleBrush="#ffffff"
+            yAxisTitleBrush="#ffffff"
+            height="500px"
+            width="100%">
+          </igx-category-chart>
+        </div>
+      </igx-tab-content>
+    </igx-tab-item>
+    <igx-tab-item>
+      <igx-tab-header>
+        <igx-icon igxTabHeaderIcon>table_view</igx-icon>
+        <span igxTabHeaderLabel>Supplier Details</span>
+      </igx-tab-header>
+      <igx-tab-content>
+
+  <igx-grid #grid
+    [data]="suppliers()"
+    [primaryKey]="'id'"
+    [autoGenerate]="false"
+    [allowFiltering]="true"
+    [filterMode]="'excelStyleFilter'"
+    height="600px"
+    width="100%">
+
+    <igx-column field="name" header="Facility" [sortable]="true" [filterable]="true" [resizable]="true" width="200px"></igx-column>
+    <igx-column field="location" header="Location" [sortable]="true" [filterable]="true" [groupable]="true" [resizable]="true"></igx-column>
+    <igx-column field="type" header="Type" [sortable]="true" [filterable]="true" [groupable]="true" [resizable]="true"></igx-column>
+    <igx-column field="primaryProduct" header="Primary Product" [sortable]="true" [filterable]="true" [resizable]="true"></igx-column>
+    <igx-column field="weeklyOutput" header="Weekly Output" dataType="number" [sortable]="true" [hasSummary]="true" [resizable]="true">
+      <ng-template igxCell let-cell="cell">
+        {{ cell.value.toLocaleString() }}
+      </ng-template>
+    </igx-column>
+    <igx-column field="capacity" header="Capacity" dataType="number" [sortable]="true" [resizable]="true">
+      <ng-template igxCell let-cell="cell">
+        {{ cell.value.toLocaleString() }}
+      </ng-template>
+    </igx-column>
+    <igx-column header="Utilization" [sortable]="false" [filterable]="false" [resizable]="true">
+      <ng-template igxCell let-cell="cell">
+        <igx-linear-bar
+          [value]="(cell.row.data.weeklyOutput / cell.row.data.capacity) * 100"
+          [max]="100"
+          [type]="(cell.row.data.weeklyOutput / cell.row.data.capacity) > 0.7 ? 'success' : 'warning'"
+          [animate]="true"
+          [textVisibility]="true">
+        </igx-linear-bar>
+      </ng-template>
+    </igx-column>
+    <igx-column field="availability" header="Status" [sortable]="true" [filterable]="true" [groupable]="true" [resizable]="true">
+      <ng-template igxCell let-cell="cell">
+        <igx-badge [type]="availabilityType(cell.value)">{{ cell.value }}</igx-badge>
+      </ng-template>
+    </igx-column>
+
+  </igx-grid>
+
+      </igx-tab-content>
+    </igx-tab-item>
+  </igx-tabs>
+</div>

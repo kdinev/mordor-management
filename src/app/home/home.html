@@ -1,25 +1,144 @@
-<div class="content">
-  <h1 class="content__header content__subject">Welcome to Ignite UI for Angular!</h1>
-  <h4 class="content__subject">50+ Material-based UI Components</h4>
-  <img src="../../assets/indigo-design.svg" class="content__image">
-  <p class="ig-typography__subtitle-1">Discover more at</p>
-  <p>
-    <a href="https://www.infragistics.com/products/ignite-ui-angular" target="_blank" class="content__link ig-typography__body-2">
-      www.infragistics.com/products/ignite-ui-angular
-    </a>
-  </p>
-  <p>
-    <a href="https://www.infragistics.com/products/indigo-design" target="_blank" class="content__link ig-typography__body-2">
-      www.infragistics.com/products/indigo-design
-    </a>
-  </p>
-  <p class="ig-typography__subtitle-1">We are also on GitHub</p>
-  <p class="content__container--wide">
-    <a href="https://github.com/IgniteUI/igniteui-angular" target="_blank" class="content__link--github ig-typography__body-2">
-      <span class="content__link-image"></span>Ignite UI for Angular
-    </a>
-    <a href="https://github.com/IgniteUI/igniteui-cli" target="_blank" class="content__link--github ig-typography__body-2">
-      <span class="content__link-image"></span>Ignite UI CLI
-    </a>
-  </p>
+<div class="dashboard">
+  <h1 class="page-title">
+    <igx-icon>remove_red_eye</igx-icon>
+    Command Center — Barad-dûr
+  </h1>
+
+  <div class="cards-grid">
+    <!-- Military Overview -->
+    <igx-card (click)="goTo('/battalions')" class="card card--military" role="link" tabindex="0" (keydown.enter)="goTo('/battalions')">
+      <igx-card-header>
+        <h3 igxCardHeaderTitle>Military Forces</h3>
+        <h5 igxCardHeaderSubtitle>Total strength across all regions</h5>
+      </igx-card-header>
+      <igx-card-content>
+        <div class="stat-row">
+          <igx-icon>shield</igx-icon>
+          <div class="stat-info">
+            <span class="stat-value">{{ totalForces().toLocaleString() }}</span>
+            <span class="stat-label">Total Forces</span>
+          </div>
+        </div>
+        <div class="stat-row">
+          <igx-icon>groups</igx-icon>
+          <div class="stat-info">
+            <span class="stat-value">{{ totalBattalions() }}</span>
+            <span class="stat-label">Battalions ({{ readyBattalions() }} ready)</span>
+          </div>
+        </div>
+        <div class="stat-row">
+          <igx-icon>mood</igx-icon>
+          <div class="stat-info">
+            <span class="stat-label">Avg Morale</span>
+            <igx-linear-bar [value]="avgMorale()" [max]="100" [animate]="true" [type]="avgMorale() > 70 ? 'success' : 'warning'"></igx-linear-bar>
+          </div>
+        </div>
+        <div class="stat-row">
+          <igx-icon>favorite</igx-icon>
+          <div class="stat-info">
+            <span class="stat-label">Avg Health</span>
+            <igx-linear-bar [value]="avgHealth()" [max]="100" [animate]="true" [type]="avgHealth() > 70 ? 'success' : 'warning'"></igx-linear-bar>
+          </div>
+        </div>
+      </igx-card-content>
+    </igx-card>
+
+    <!-- Org Chart Summary -->
+    <igx-card (click)="goTo('/org-chart')" class="card card--org" role="link" tabindex="0" (keydown.enter)="goTo('/org-chart')">
+      <igx-card-header>
+        <h3 igxCardHeaderTitle>Command Structure</h3>
+        <h5 igxCardHeaderSubtitle>Generals & Lieutenants</h5>
+      </igx-card-header>
+      <igx-card-content>
+        <div class="stat-row">
+          <igx-icon>account_tree</igx-icon>
+          <div class="stat-info">
+            <span class="stat-value">{{ totalCommanders() }}</span>
+            <span class="stat-label">Commanders</span>
+          </div>
+        </div>
+        <p class="card-note">View the full organizational hierarchy</p>
+      </igx-card-content>
+    </igx-card>
+
+    <!-- Food Supply -->
+    <igx-card (click)="goTo('/food-supply')" class="card card--food" role="link" tabindex="0" (keydown.enter)="goTo('/food-supply')">
+      <igx-card-header>
+        <h3 igxCardHeaderTitle>Food Supply</h3>
+        <h5 igxCardHeaderSubtitle>Weekly production &amp; capacity</h5>
+      </igx-card-header>
+      <igx-card-content>
+        <div class="stat-row">
+          <igx-icon>restaurant</igx-icon>
+          <div class="stat-info">
+            <span class="stat-value">{{ foodProduction().toLocaleString() }}</span>
+            <span class="stat-label">Weekly Rations</span>
+          </div>
+        </div>
+        <div class="stat-row">
+          <igx-icon>inventory</igx-icon>
+          <div class="stat-info">
+            <span class="stat-label">Capacity Utilization ({{ foodPercent() }}%)</span>
+            <igx-linear-bar [value]="foodPercent()" [max]="100" [animate]="true" [type]="foodPercent() > 70 ? 'success' : 'warning'"></igx-linear-bar>
+          </div>
+        </div>
+      </igx-card-content>
+    </igx-card>
+
+    <!-- Armory -->
+    <igx-card (click)="goTo('/armory')" class="card card--armory" role="link" tabindex="0" (keydown.enter)="goTo('/armory')">
+      <igx-card-header>
+        <h3 igxCardHeaderTitle>Armory Production</h3>
+        <h5 igxCardHeaderSubtitle>Weapons &amp; armor output</h5>
+      </igx-card-header>
+      <igx-card-content>
+        <div class="stat-row">
+          <igx-icon>hardware</igx-icon>
+          <div class="stat-info">
+            <span class="stat-value">{{ armoryOutput().toLocaleString() }}</span>
+            <span class="stat-label">Weekly Output</span>
+          </div>
+        </div>
+        <div class="stat-row">
+          <igx-icon>factory</igx-icon>
+          <div class="stat-info">
+            <span class="stat-label">Capacity Utilization ({{ armoryPercent() }}%)</span>
+            <igx-linear-bar [value]="armoryPercent()" [max]="100" [animate]="true" [type]="armoryPercent() > 70 ? 'success' : 'warning'"></igx-linear-bar>
+          </div>
+        </div>
+      </igx-card-content>
+    </igx-card>
+
+    <!-- Spy Network -->
+    <igx-card (click)="goTo('/spy-network')" class="card card--spy" role="link" tabindex="0" (keydown.enter)="goTo('/spy-network')">
+      <igx-card-header>
+        <h3 igxCardHeaderTitle>Spy Network</h3>
+        <h5 igxCardHeaderSubtitle>Intelligence reports</h5>
+      </igx-card-header>
+      <igx-card-content>
+        <div class="stat-row">
+          <igx-icon>warning</igx-icon>
+          <div class="stat-info">
+            <span class="stat-value">{{ criticalReports() }}</span>
+            <span class="stat-label">Critical Reports</span>
+          </div>
+        </div>
+        <div class="stat-row">
+          <igx-icon>new_releases</igx-icon>
+          <div class="stat-info">
+            <span class="stat-value">{{ newReports() }}</span>
+            <span class="stat-label">New (Unreviewed)</span>
+          </div>
+        </div>
+        <div class="stat-row ring-highlight">
+          <igx-icon>panorama_fish_eye</igx-icon>
+          <div class="stat-info">
+            <span class="stat-value">{{ ringReports() }}</span>
+            <span class="stat-label">One Ring Mentions</span>
+            <igx-badge type="warning" [value]="'!'"></igx-badge>
+          </div>
+        </div>
+      </igx-card-content>
+    </igx-card>
+  </div>
 </div>

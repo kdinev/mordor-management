@@ -1,3 +1,25 @@
-<div class="outer-wrapper">
+<igx-nav-drawer #drawer [isOpen]="true" [pin]="true" [width]="'240px'">
+  <ng-template igxDrawer>
+    <nav>
+      <div class="nav-header">
+        <igx-icon>remove_red_eye</igx-icon>
+        <span class="nav-title">{{ title() }}</span>
+      </div>
+      @for (item of navItems; track item.path) {
+        <span igxDrawerItem igxRipple
+          [active]="isActive(item.path)"
+          (click)="navigate(item.path)"
+          role="link"
+          tabindex="0"
+          (keydown.enter)="navigate(item.path)">
+          <igx-icon>{{ item.icon }}</igx-icon>
+          <span>{{ item.text }}</span>
+        </span>
+      }
+    </nav>
+  </ng-template>
+</igx-nav-drawer>
+
+<main class="main-content">
   <router-outlet></router-outlet>
-</div>
+</main>

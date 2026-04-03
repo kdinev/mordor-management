@@ -1,67 +1,96 @@
-@use 'igniteui-angular/theming' as *;
-
-%content-display {
-  width: 100%;
-  display: flex;
-  text-align: center;
-  flex-flow: column nowrap;
-  justify-content: stretch;
-  align-items: center;
-  padding: 40px 24px 40px 24px;
-  overflow: inherit;
+.dashboard {
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-@include b(content) {
-  @extend %content-display;
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  font-size: 28px;
+  color: var(--mordor-accent-light);
 
-  p {
-    margin: 0px 0px 8px 0px;
+  igx-icon {
+    color: var(--mordor-ring);
+    font-size: 32px;
+  }
+}
 
-    &:nth-last-child(2) {
-      padding-top: 16px;
-    }
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  background: var(--mordor-surface);
+  border: 1px solid var(--mordor-border);
+  border-radius: 8px;
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(198, 40, 40, 0.3);
+    outline: 2px solid var(--mordor-accent);
+  }
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+
+  igx-icon {
+    color: var(--mordor-gold);
+    min-width: 24px;
+  }
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 2px;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--mordor-text);
+}
+
+.stat-label {
+  font-size: 13px;
+  color: var(--mordor-text-muted);
+}
+
+.card-note {
+  color: var(--mordor-text-muted);
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+.ring-highlight {
+  background: rgba(255, 214, 0, 0.08);
+  border-radius: 6px;
+  padding: 8px;
+  margin-top: 4px;
+
+  igx-icon {
+    color: var(--mordor-ring);
   }
 
-  @include e(header) {
-    color: color($default-palette, "primary");
-  }
-
-  @include e(subject) {
-    margin-bottom: 16px;
-  }
-
-  @include e(container, $m: wide) {
-    display: flex;
-    flex-flow: row;
-    justify-content: center;
-  }
-
-  @include e(link, $m: github) {
-    position: relative;
-    display: flex;
-    flex-flow: row;
+  .stat-info {
+    flex-direction: row;
     align-items: center;
-
-    &:not(:first-child) {
-      margin-left: 24px;
-    }
-
-    &::before {
-      position: relative;
-      display: block;
-      content: "";
-      min-width: 24px;
-      min-height: 24px;
-      background-image: url("../../assets/GitHub/github.svg");
-      background-size: 24px 24px;
-      background-repeat: no-repeat;
-      margin-right: 8px;
-    }
+    gap: 8px;
   }
 
-  @include e(image) {
-    margin-bottom: 48px;
-    max-height: 480px;
-    max-width: 100%;
+  .stat-value {
+    color: var(--mordor-ring);
   }
 }

@@ -1,0 +1,105 @@
+<div class="page">
+  <h1 class="page-title">
+    <igx-icon>visibility</igx-icon>
+    Spy Network Intelligence
+  </h1>
+
+  <div class="filter-bar">
+    <button igxButton [class.ring-filter-active]="showRingOnly()" (click)="toggleRingFilter()" [attr.aria-pressed]="showRingOnly()">
+      <igx-icon>panorama_fish_eye</igx-icon>
+      @if (showRingOnly()) {
+        Show All Reports
+      } @else {
+        Show One Ring Reports Only ({{ ringReports().length }})
+      }
+    </button>
+  </div>
+
+  <div class="spy-layout">
+    <div class="grid-panel">
+      <igx-grid #grid
+        [data]="allReports()"
+        [primaryKey]="'id'"
+        [autoGenerate]="false"
+        [allowFiltering]="true"
+        [filterMode]="'excelStyleFilter'"
+        [rowSelection]="'single'"
+        (rowSelectionChanging)="onRowSelect($event)"
+        height="600px"
+        width="100%">
+
+        <igx-column field="date" header="Date" dataType="string" [sortable]="true" [resizable]="true" width="120px"></igx-column>
+        <igx-column field="agent" header="Agent" [sortable]="true" [filterable]="true" [groupable]="true" [resizable]="true"></igx-column>
+        <igx-column field="location" header="Location" [sortable]="true" [filterable]="true" [groupable]="true" [resizable]="true"></igx-column>
+        <igx-column field="priority" header="Priority" [sortable]="true" [filterable]="true" [groupable]="true" [resizable]="true">
+          <ng-template igxCell let-cell="cell">
+            <igx-badge [type]="priorityType(cell.value)">{{ cell.value }}</igx-badge>
+          </ng-template>
+        </igx-column>
+        <igx-column field="mentionsRing" header="Ring Intel" dataType="boolean" [sortable]="true" [filterable]="true" [resizable]="true" width="110px">
+          <ng-template igxCell let-cell="cell">
+            @if (cell.value) {
+              <igx-chip class="ring-chip">
+                <igx-icon>panorama_fish_eye</igx-icon>
+                One Ring
+              </igx-chip>
+            }
+          </ng-template>
+        </igx-column>
+        <igx-column field="status" header="Status" [sortable]="true" [filterable]="true" [groupable]="true" [resizable]="true">
+          <ng-template igxCell let-cell="cell">
+            <igx-badge [type]="statusType(cell.value)">{{ cell.value }}</igx-badge>
+          </ng-template>
+        </igx-column>
+        <igx-column field="summary" header="Summary" [sortable]="false" [resizable]="true" width="300px">
+          <ng-template igxCell let-cell="cell">
+            <span class="summary-text">{{ cell.value }}</span>
+          </ng-template>
+        </igx-column>
+
+      </igx-grid>
+    </div>
+
+    @if (selectedReport(); as report) {
+      <div class="detail-panel">
+        <igx-card class="report-detail" [class.ring-detail]="report.mentionsRing">
+          <igx-card-header>
+            <h3 igxCardHeaderTitle>
+              @if (report.mentionsRing) {
+                <igx-icon class="ring-icon">panorama_fish_eye</igx-icon>
+              }
+              Report #{{ report.id }}
+            </h3>
+            <h5 igxCardHeaderSubtitle>{{ report.date }} — {{ report.location }}</h5>
+          </igx-card-header>
+          <igx-card-content>
+            <div class="report-meta">
+              <div class="meta-item">
+                <span class="meta-label">Agent:</span>
+                <span>{{ report.agent }}</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Priority:</span>
+                <igx-badge [type]="priorityType(report.priority)">{{ report.priority }}</igx-badge>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Status:</span>
+                <igx-badge [type]="statusType(report.status)">{{ report.status }}</igx-badge>
+              </div>
+            </div>
+            <div class="report-summary">
+              <h4>Intelligence Summary</h4>
+              <p>{{ report.summary }}</p>
+            </div>
+            @if (report.mentionsRing) {
+              <div class="ring-alert">
+                <igx-icon>panorama_fish_eye</igx-icon>
+                <span>This report contains intelligence regarding the One Ring</span>
+              </div>
+            }
+          </igx-card-content>
+        </igx-card>
+      </div>
+    }
+  </div>
+</div>

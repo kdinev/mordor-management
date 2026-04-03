@@ -5,9 +5,9 @@
 /* See: https://www.infragistics.com/products/ignite-ui-angular/angular/components/themes/sass/index */
 @use "igniteui-angular/theming" as *;
 
-$primary: #09f !default;
-$secondary: #4db8ff !default;
-$surface: #fff !default;
+$primary: #c62828 !default;
+$secondary: #ff6f00 !default;
+$surface: #1a1a1a !default;
 
 $app-palette: palette($primary, $secondary, $surface);
 
@@ -15,8 +15,23 @@ $app-palette: palette($primary, $secondary, $surface);
 
 @include core();
 @include typography($font-family: $material-typeface, $type-scale: $material-type-scale);
-@include theme($app-palette);
+@include theme($app-palette, $schema: $dark-material-schema);
 
 html, body {
   height: 100%;
+  background-color: #121212;
+  color: #e0e0e0;
+}
+
+:root {
+  --mordor-bg: #121212;
+  --mordor-surface: #1e1e1e;
+  --mordor-surface-alt: #2a2a2a;
+  --mordor-border: #333;
+  --mordor-text: #e0e0e0;
+  --mordor-text-muted: #999;
+  --mordor-accent: #c62828;
+  --mordor-accent-light: #ff5252;
+  --mordor-gold: #ff8f00;
+  --mordor-ring: #ffd600;
 }

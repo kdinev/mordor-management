@@ -1,0 +1,115 @@
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  font-size: 28px;
+  color: var(--mordor-accent-light);
+
+  igx-icon {
+    color: var(--mordor-gold);
+  }
+}
+
+.org-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 24px;
+  align-items: start;
+}
+
+.tree-panel {
+  background: var(--mordor-surface);
+  border: 1px solid var(--mordor-border);
+  border-radius: 8px;
+  padding: 16px;
+  min-height: 500px;
+}
+
+.commander-node {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--mordor-surface-alt);
+    outline: 1px solid var(--mordor-accent);
+  }
+}
+
+.node-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.node-name {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.node-title {
+  font-size: 12px;
+  color: var(--mordor-text-muted);
+}
+
+.detail-panel {
+  position: sticky;
+  top: 24px;
+}
+
+.detail-card {
+  background: var(--mordor-surface);
+  border: 1px solid var(--mordor-border);
+  border-radius: 8px;
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--mordor-border);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  igx-icon {
+    color: var(--mordor-gold);
+    min-width: 24px;
+  }
+}
+
+.detail-label {
+  color: var(--mordor-text-muted);
+  min-width: 80px;
+}
+
+.detail-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 60px 24px;
+  background: var(--mordor-surface);
+  border: 1px dashed var(--mordor-border);
+  border-radius: 8px;
+  color: var(--mordor-text-muted);
+
+  igx-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+  }
+}

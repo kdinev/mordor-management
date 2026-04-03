@@ -1,5 +1,27 @@
-.outer-wrapper {
+:host {
   display: flex;
-  justify-content: center;
   height: 100%;
+}
+
+.nav-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 16px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--mordor-accent-light);
+  border-bottom: 1px solid var(--mordor-border);
+  margin-bottom: 8px;
+
+  igx-icon {
+    color: var(--mordor-ring);
+  }
+}
+
+.main-content {
+  flex: 1;
+  overflow: auto;
+  padding: 24px;
+  background: var(--mordor-bg);
 }
