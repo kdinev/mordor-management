@@ -76,7 +76,7 @@
     </igx-column>
     <igx-column field="availability" header="Availability" [sortable]="true" [filterable]="true" [groupable]="true" [resizable]="true">
       <ng-template igxCell let-cell="cell">
-        <igx-badge [type]="availabilityType(cell.value)">{{ cell.value }}</igx-badge>
+        <igx-badge [type]="availabilityType(cell.value)" [value]="cell.value"></igx-badge>
       </ng-template>
     </igx-column>
 

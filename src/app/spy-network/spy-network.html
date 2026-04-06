@@ -33,7 +33,7 @@
         <igx-column field="location" header="Location" [sortable]="true" [filterable]="true" [groupable]="true" [resizable]="true"></igx-column>
         <igx-column field="priority" header="Priority" [sortable]="true" [filterable]="true" [groupable]="true" [resizable]="true">
           <ng-template igxCell let-cell="cell">
-            <igx-badge [type]="priorityType(cell.value)">{{ cell.value }}</igx-badge>
+            <igx-badge [type]="priorityType(cell.value)" [value]="cell.value"></igx-badge>
           </ng-template>
         </igx-column>
         <igx-column field="mentionsRing" header="Ring Intel" dataType="boolean" [sortable]="true" [filterable]="true" [resizable]="true" width="110px">
@@ -48,7 +48,7 @@
         </igx-column>
         <igx-column field="status" header="Status" [sortable]="true" [filterable]="true" [groupable]="true" [resizable]="true">
           <ng-template igxCell let-cell="cell">
-            <igx-badge [type]="statusType(cell.value)">{{ cell.value }}</igx-badge>
+            <igx-badge [type]="statusType(cell.value)" [value]="cell.value"></igx-badge>
           </ng-template>
         </igx-column>
         <igx-column field="summary" header="Summary" [sortable]="false" [resizable]="true" width="300px">
@@ -80,11 +80,11 @@
               </div>
               <div class="meta-item">
                 <span class="meta-label">Priority:</span>
-                <igx-badge [type]="priorityType(report.priority)">{{ report.priority }}</igx-badge>
+                <igx-badge [type]="priorityType(report.priority)" [value]="report.priority"></igx-badge>
               </div>
               <div class="meta-item">
                 <span class="meta-label">Status:</span>
-                <igx-badge [type]="statusType(report.status)">{{ report.status }}</igx-badge>
+                <igx-badge [type]="statusType(report.status)" [value]="report.status"></igx-badge>
               </div>
             </div>
             <div class="report-summary">
